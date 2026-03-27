@@ -1,0 +1,456 @@
+<!-- Define que o documento é HTML 5 -->
+<!DOCTYPE html>
+<!-- Abre a tag HTML com idioma português brasileiro -->
+<html lang="pt-BR">
+<head>
+    <!-- Define a codificação de caracteres como UTF-8 (suporta acentos) -->
+    <meta charset="UTF-8">
+    <!-- Define que o site é responsivo e se adapta a qualquer tamanho de tela -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Define o título que aparece na aba do navegador -->
+    <title>P!nkFl1x</title>
+    <!-- Define o ícone da página que aparece na aba do navegador -->
+    <link rel="icon" href="./assets/icone1.jpeg" type="image/jpeg">
+    <!-- Conecta o arquivo CSS para estilizar a página -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Elemento principal que contém todo o conteúdo da página -->
+    <main>
+        <!-- Cabeçalho da página com navegação -->
+        <header>
+            <!-- Barra de navegação -->
+            <nav>
+                <!-- Titulo principal da página -->
+                <h1>Quem está assistindo?</h1>
+            </nav>
+        </header>
+        
+        <!-- Lista não ordenada que contém a lista de perfis -->
+        <ul class="profiles-wrapper">
+            <!-- Lista ordenada com os perfis -->
+            <ol class="profiles">
+                <!-- Item de lista 1 - Perfil do usuário 1 -->
+                <li class="profile">
+                    <!-- Link que leva ao perfil quando clicado -->
+                    <a href="#perfil1">
+                        <!-- Imagem de perfil do usuário -->
+                        <img class="profile-image" src="./assets/perfil1.jpg" alt="imagem mostra um robô segurando um controle">
+                        <!-- Nome do usuário exibido abaixo da imagem -->
+                        <p>Thaís</p>
+                    </a>
+                </li>
+                
+                <!-- Item de lista 2 - Perfil do usuário 2 -->
+                <li class="profile">
+                    <!-- Link que leva ao perfil quando clicado -->
+                    <a href="#perfil2">
+                        <!-- Imagem de perfil do usuário -->
+                        <img class="profile-image" src="./assets/perfil2.jpg" alt="imagem mostra um fantasma segurando um controle">
+                        <!-- Nome do usuário exibido abaixo da imagem -->
+                        <p>Thaynara</p>
+                    </a>
+                </li>
+
+                <!-- Item de lista 3 - Perfil do usuário 3 -->
+                <li class="profile">
+                    <!-- Link que leva ao perfil quando clicado -->
+                    <a href="#perfil3">
+                        <!-- Imagem de perfil do usuário -->
+                        <img class="profile-image" src="./assets/perfil3.jpeg" alt="imagem do perfil 3">
+                        <!-- Nome do usuário exibido abaixo da imagem -->
+                        <p>Anthonio</p>
+                    </a>
+                </li>
+
+                <!-- Item de lista 4 - Perfil do usuário 4 -->
+                <li class="profile">
+                    <!-- Link que leva ao perfil quando clicado -->
+                    <a href="#perfil4">
+                        <!-- Imagem de perfil do usuário -->
+                        <img class="profile-image" src="./assets/perfil4.jpeg" alt="imagem do perfil 4">
+                        <!-- Nome do usuário exibido abaixo da imagem -->
+                        <p>Cadastrar</p>
+                    </a>
+                </li>
+
+                <!-- Item de lista 5 - Perfil do usuário 5 -->
+                <li class="profile">
+                    <!-- Link que leva ao perfil quando clicado -->
+                    <a href="#perfil5">
+                        <!-- Imagem de perfil do usuário -->
+                        <img class="profile-image" src="./assets/perfil5.jpeg" alt="imagem do perfil 5">
+                        <!-- Nome do usuário exibido abaixo da imagem -->
+                        <p>Cadastrar</p>
+                    </a>
+                </li>
+            </ol>
+        </ul>
+
+        <!-- Botão de gerenciar perfis -->
+        <button class="manage-profiles" id="manageProfilesBtn">Gerenciar Perfis</button>
+    </main>
+
+    <!-- Modal para gerenciar perfis (inicialmente oculto) -->
+    <div class="manage-modal" id="manageModal">
+        <!-- Overlay escuro por trás do modal -->
+        <div class="modal-overlay" id="modalOverlay"></div>
+
+        <!-- Conteúdo do modal -->
+        <div class="modal-content">
+            <!-- Cabeçalho do modal -->
+            <div class="modal-header">
+                <!-- Título do modal -->
+                <h2>Gerenciar Perfis</h2>
+                <!-- Botão para fechar o modal -->
+                <button class="modal-close" id="closeModalBtn">✕</button>
+            </div>
+
+            <!-- Container de perfis dentro do modal -->
+            <div class="modal-profiles-container">
+                <!-- Seção onde mostram os perfis com shader para seleção -->
+                <div class="modal-profiles-selection" id="profilesSelection">
+                    <!-- Lista de perfis selecionáveis -->
+                    <div class="modal-profiles-list">
+                        <!-- Perfil 1 com shader -->
+                        <div class="modal-profile-card" data-profile="1">
+                            <img src="./assets/perfil1.jpg" alt="Perfil Thaís">
+                            <div class="shader-overlay"></div>
+                            <p class="shader-text">Thaís</p>
+                        </div>
+
+                        <!-- Perfil 2 com shader -->
+                        <div class="modal-profile-card" data-profile="2">
+                            <img src="./assets/perfil2.jpg" alt="Perfil Thaynara">
+                            <div class="shader-overlay"></div>
+                            <p class="shader-text">Thaynara</p>
+                        </div>
+
+                        <!-- Perfil 3 com shader -->
+                        <div class="modal-profile-card" data-profile="3">
+                            <img src="./assets/perfil3.jpeg" alt="Perfil Anthonio">
+                            <div class="shader-overlay"></div>
+                            <p class="shader-text">Anthonio</p>
+                        </div>
+
+                        <!-- Perfil 4 com shader -->
+                        <div class="modal-profile-card" data-profile="4">
+                            <img src="./assets/perfil4.jpeg" alt="Perfil 4">
+                            <div class="shader-overlay"></div>
+                            <p class="shader-text">Cadastrar</p>
+                        </div>
+
+                        <!-- Perfil 5 com shader -->
+                        <div class="modal-profile-card" data-profile="5">
+                            <img src="./assets/perfil5.jpeg" alt="Perfil 5">
+                            <div class="shader-overlay"></div>
+                            <p class="shader-text">Cadastrar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção de edição do perfil (aparece após selecionar um) -->
+                <div class="modal-edit-profile" id="editProfile" style="display: none;">
+                    <!-- Título para escolher foto -->
+                    <h3>Escolha uma foto</h3>
+
+                    <!-- Slider de seleção de fotos -->
+                    <div class="photo-selector-slider">
+                        <!-- Botão para foto anterior -->
+                        <button class="slider-nav-btn slider-prev-btn" id="photoPrevBtn">❮</button>
+
+                        <!-- Container da foto atual -->
+                        <div class="slider-photo-wrapper">
+                            <!-- Foto do perfil selecionado -->
+                            <img id="selectedProfileImage" class="modal-edit-image" src="" alt="Perfil selecionado">
+                        </div>
+
+                        <!-- Botão para próxima foto -->
+                        <button class="slider-nav-btn slider-next-btn" id="photoNextBtn">❯</button>
+                    </div>
+
+                    <!-- Pontos indicadores de fotos -->
+                    <div class="photo-selector-dots">
+                        <!-- Ponto 1 -->
+                        <span class="photo-dot active" data-photo="0"></span>
+                        <!-- Ponto 2 -->
+                        <span class="photo-dot" data-photo="1"></span>
+                        <!-- Ponto 3 -->
+                        <span class="photo-dot" data-photo="2"></span>
+                        <!-- Ponto 4 -->
+                        <span class="photo-dot" data-photo="3"></span>
+                        <!-- Ponto 5 -->
+                        <span class="photo-dot" data-photo="4"></span>
+                    </div>
+
+                    <!-- Título para editar nome -->
+                    <h3>Edite o nome</h3>
+
+                    <!-- Seção de input para renomear com ícone de caneta -->
+                    <div class="edit-name-container">
+                        <!-- Input para editar o nome -->
+                        <input 
+                            type="text" 
+                            id="editNameInput" 
+                            class="edit-name-input" 
+                            placeholder="Digite o novo nome"
+                            maxlength="30"
+                        >
+                        <!-- Ícone de caneta indicando que pode editar -->
+                        <span class="pen-icon">✎</span>
+                    </div>
+
+                    <!-- Contador de caracteres -->
+                    <span class="char-info"><span id="charCount">0</span>/30</span>
+
+                    <!-- Botão para voltar e escolher outro perfil -->
+                    <button class="back-profile-btn" id="backFromEdit">⬅ Voltar</button>
+                </div>
+            </div>
+
+            <!-- Botões de ação do modal -->
+            <div class="modal-buttons">
+                <!-- Botão para salvar alterações (aparece só na tela de edição) -->
+                <button class="save-modal-btn" id="saveBtnModal" style="display: none;">Salvar</button>
+                <!-- Botão para cancelar/fechar o modal -->
+                <button class="cancel-modal-btn" id="cancelBtnModal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script para gerenciar o modal -->
+    <script>
+        // Referências aos elementos do DOM
+        const manageBtn = document.getElementById('manageProfilesBtn');
+        const manageModal = document.getElementById('manageModal');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const cancelModalBtn = document.getElementById('cancelBtnModal');
+        const profilesSelection = document.getElementById('profilesSelection');
+        const editProfile = document.getElementById('editProfile');
+        const profileCards = document.querySelectorAll('.modal-profile-card');
+        const backFromEditBtn = document.getElementById('backFromEdit');
+        const editNameInput = document.getElementById('editNameInput');
+        const charCount = document.getElementById('charCount');
+        const saveModalBtn = document.getElementById('saveBtnModal');
+        const selectedProfileImage = document.getElementById('selectedProfileImage');
+        
+        // Referências para os botões e pontos de navegação de fotos
+        const photoPrevBtn = document.getElementById('photoPrevBtn');
+        const photoNextBtn = document.getElementById('photoNextBtn');
+        const photoDots = document.querySelectorAll('.photo-dot');
+
+        // Dados dos perfis padrão
+        const profiles = [
+            { name: 'Thaís', image: './assets/perfil1.jpg' },
+            { name: 'Thaynara', image: './assets/perfil2.jpg' },
+            { name: 'Anthonio', image: './assets/perfil3.jpeg' },
+            { name: 'Cadastrar', image: './assets/perfil4.jpeg' },
+            { name: 'Cadastrar', image: './assets/perfil5.jpeg' }
+        ];
+
+        // Array com as fotos disponíveis no assets
+        const availablePhotos = [
+            './assets/perfil1.jpg',
+            './assets/perfil2.jpg',
+            './assets/perfil3.jpeg',
+            './assets/perfil4.jpeg',
+            './assets/perfil5.jpeg'
+        ];
+
+        // Variável para armazenar qual perfil está sendo editado
+        let selectedProfileIndex = null;
+        
+        // Variável para armazenar qual foto está selecionada no slider
+        let currentPhotoIndex = 0;
+
+        // Função para abrir o modal
+        function openModal() {
+            manageModal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Impede scroll da página
+        }
+
+        // Função para fechar o modal
+        function closeModal() {
+            manageModal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Permite scroll novamente
+            profilesSelection.style.display = 'block'; // Volta para tela de seleção
+            editProfile.style.display = 'none';
+            saveModalBtn.style.display = 'none';
+            cancelModalBtn.style.display = 'block';
+        }
+
+        // Função para navegar para a foto anterior
+        function prevPhoto() {
+            currentPhotoIndex = (currentPhotoIndex - 1 + availablePhotos.length) % availablePhotos.length;
+            updatePhotoSlider();
+        }
+
+        // Função para navegar para a próxima foto
+        function nextPhoto() {
+            currentPhotoIndex = (currentPhotoIndex + 1) % availablePhotos.length;
+            updatePhotoSlider();
+        }
+
+        // Função para ir para uma foto específica (by index)
+        function goToPhoto(index) {
+            currentPhotoIndex = index;
+            updatePhotoSlider();
+        }
+
+        // Função para atualizar a exibição do slider de fotos
+        function updatePhotoSlider() {
+            // Atualiza a imagem do perfil
+            selectedProfileImage.src = availablePhotos[currentPhotoIndex];
+            
+            // Atualiza os pontos indicadores
+            photoDots.forEach((dot, index) => {
+                if (index === currentPhotoIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Função para selecionar um perfil para editar
+        function selectProfile(profileIndex) {
+            selectedProfileIndex = profileIndex;
+            
+            // Obtém os dados do perfil do localStorage ou do padrão
+            const savedName = localStorage.getItem(`profile_${profileIndex + 1}_name`) || profiles[profileIndex].name;
+            const savedImage = localStorage.getItem(`profile_${profileIndex + 1}_image`) || profiles[profileIndex].image;
+            
+            // Encontra o índice da foto salva
+            currentPhotoIndex = availablePhotos.indexOf(savedImage);
+            if (currentPhotoIndex === -1) {
+                currentPhotoIndex = profileIndex; // Usa índice padrão se não encontrar
+            }
+            
+            // Atualiza a interface para modo de edição
+            selectedProfileImage.src = savedImage;
+            editNameInput.value = savedName;
+            charCount.textContent = savedName.length;
+            
+            // Atualiza os pontos do slider
+            updatePhotoSlider();
+            
+            // Esconde seleção e mostra edição
+            profilesSelection.style.display = 'none';
+            editProfile.style.display = 'block';
+            saveModalBtn.style.display = 'block';
+            cancelModalBtn.style.display = 'none';
+            
+            // Foca no input
+            editNameInput.focus();
+        }
+
+        // Função para salvar alterações
+        function saveProfile() {
+            const newName = editNameInput.value.trim();
+            const selectedPhoto = availablePhotos[currentPhotoIndex];
+            
+            if (newName === '') {
+                alert('Por favor, digite um nome para o perfil');
+                return;
+            }
+            
+            // Salva no localStorage - nome e foto
+            localStorage.setItem(`profile_${selectedProfileIndex + 1}_name`, newName);
+            localStorage.setItem(`profile_${selectedProfileIndex + 1}_image`, selectedPhoto);
+            
+            // Atualiza a exibição dos perfis na página principal
+            updateProfilesDisplay();
+            
+            // Fecha o modal
+            closeModal();
+            alert('Perfil salvo com sucesso!');
+        }
+
+        // Função para atualizar a exibição dos perfis na página principal
+        function updateProfilesDisplay() {
+            const profileItems = document.querySelectorAll('.profile a');
+            profileItems.forEach((item, index) => {
+                const savedName = localStorage.getItem(`profile_${index + 1}_name`);
+                const savedImage = localStorage.getItem(`profile_${index + 1}_image`);
+                
+                if (savedName) {
+                    const nameElement = item.querySelector('p');
+                    if (nameElement) {
+                        nameElement.textContent = savedName;
+                    }
+                }
+                
+                if (savedImage) {
+                    const imgElement = item.querySelector('img');
+                    if (imgElement) {
+                        imgElement.src = savedImage;
+                    }
+                }
+            });
+        }
+
+        // ========== Event Listeners ==========
+
+        // Abre o modal ao clicar em "Gerenciar Perfis"
+        manageBtn.addEventListener('click', openModal);
+
+        // Fecha o modal ao clicar no X
+        closeModalBtn.addEventListener('click', closeModal);
+
+        // Fecha o modal ao clicar em "Cancelar"
+        cancelModalBtn.addEventListener('click', closeModal);
+
+        // Fecha o modal ao clicar no overlay
+        modalOverlay.addEventListener('click', closeModal);
+
+        // Seleciona um perfil ao clicar
+        profileCards.forEach((card, index) => {
+            card.addEventListener('click', () => selectProfile(index));
+        });
+
+        // Botões de navegação de fotos
+        photoPrevBtn.addEventListener('click', prevPhoto);
+        photoNextBtn.addEventListener('click', nextPhoto);
+
+        // Pontos indicadores de fotos
+        photoDots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                const photoIndex = parseInt(dot.getAttribute('data-photo'));
+                goToPhoto(photoIndex);
+            });
+        });
+
+        // Volta para tela de seleção
+        backFromEditBtn.addEventListener('click', () => {
+            profilesSelection.style.display = 'block';
+            editProfile.style.display = 'none';
+            saveModalBtn.style.display = 'none';
+            cancelModalBtn.style.display = 'block';
+        });
+
+        // Atualiza contador de caracteres
+        editNameInput.addEventListener('input', () => {
+            charCount.textContent = editNameInput.value.length;
+        });
+
+        // Salva ao clicar no botão salvar
+        saveModalBtn.addEventListener('click', saveProfile);
+
+        // Permite fechar com ESC e navegar fotos com setas
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && manageModal.classList.contains('active')) {
+                closeModal();
+            }
+            // Permite navegar fotos com setas quando modal está ativo e em modo edição
+            if (manageModal.classList.contains('active') && editProfile.style.display !== 'none') {
+                if (e.key === 'ArrowLeft') prevPhoto();
+                if (e.key === 'ArrowRight') nextPhoto();
+            }
+        });
+
+        // Carrega perfis salvos ao abrir a página
+        window.addEventListener('load', updateProfilesDisplay);
+    </script>
+</body>
+</html>

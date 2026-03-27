@@ -1,0 +1,229 @@
+<!-- Define que o documento é HTML 5 -->
+<!DOCTYPE html>
+<!-- Abre a tag HTML com idioma português brasileiro -->
+<html lang="pt-BR">
+<head>
+    <!-- Define a codificação de caracteres como UTF-8 (suporta acentos) -->
+    <meta charset="UTF-8">
+    <!-- Define que o site é responsivo e se adapta a qualquer tamanho de tela -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Define o título que aparece na aba do navegador -->
+    <title>Editar Perfil - P!nkFl1x</title>
+    <!-- Conecta o arquivo CSS para estilizar a página -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Elemento principal que contém todo o conteúdo da página -->
+    <main class="edit-perfil-main">
+        <!-- Cabeçalho da página com navegação -->
+        <header class="edit-perfil-header">
+            <!-- Barra de navegação -->
+            <nav>
+                <!-- Título da página de edição -->
+                <h1>Editar Perfil</h1>
+                <!-- Link para voltar à página de seleção de perfis -->
+                <a href="gerenciar-perfis.html" class="back-link">⬅ Voltar</a>
+            </nav>
+        </header>
+
+        <!-- Container principal para edição -->
+        <div class="edit-perfil-container">
+            <!-- Seção de seleção de foto com slide -->
+            <section class="photo-selector-section">
+                <!-- Título da seção -->
+                <h2>Escolha uma foto</h2>
+
+                <!-- Container do slider de fotos -->
+                <div class="photo-slider-container">
+                    <!-- Botão para foto anterior -->
+                    <button class="slider-button slider-prev" aria-label="Foto anterior">❮</button>
+
+                    <!-- Container que exibe a foto atual -->
+                    <div class="slider-photo-display">
+                        <!-- Imagem atual do slider -->
+                        <img id="currentPhoto" class="slider-photo" src="./assets/perfil1.jpg" alt="Foto atual do perfil">
+                    </div>
+
+                    <!-- Botão para próxima foto -->
+                    <button class="slider-button slider-next" aria-label="Próxima foto">❯</button>
+                </div>
+
+                <!-- Indicador de quais fotos estão disponíveis (pontos) -->
+                <div class="slider-dots">
+                    <!-- Ponto indicador 1 -->
+                    <span class="dot active" data-index="0"></span>
+                    <!-- Ponto indicador 2 -->
+                    <span class="dot" data-index="1"></span>
+                    <!-- Ponto indicador 3 -->
+                    <span class="dot" data-index="2"></span>
+                    <!-- Ponto indicador 4 -->
+                    <span class="dot" data-index="3"></span>
+                    <!-- Ponto indicador 5 -->
+                    <span class="dot" data-index="4"></span>
+                </div>
+            </section>
+
+            <!-- Seção de edição do nome -->
+            <section class="profile-name-section">
+                <!-- Título da seção -->
+                <h2>Edite o nome</h2>
+
+                <!-- Input para editar o nome do perfil -->
+                <input 
+                    type="text" 
+                    id="profileName" 
+                    class="profile-name-input-large" 
+                    placeholder="Digite o novo nome do perfil"
+                    maxlength="30"
+                >
+                <!-- Indicador de caracteres digitados -->
+                <span class="char-counter"><span id="charCount">0</span>/30</span>
+            </section>
+        </div>
+
+        <!-- Container de botões de ação -->
+        <div class="edit-perfil-buttons">
+            <!-- Botão para salvar as alterações do perfil -->
+            <button class="save-button" id="saveButton">Salvar Alterações</button>
+            <!-- Link para cancelar sem salvar -->
+            <a href="gerenciar-perfis.html" class="cancel-button">Cancelar</a>
+        </div>
+    </main>
+
+    <!-- Script JavaScript para funcionalidade do slider e lógica da página -->
+    <script>
+        // Array com os caminhos das imagens disponíveis no assets
+        const photos = [
+            './assets/perfil1.jpg',
+            './assets/perfil2.jpg',
+            './assets/perfil3.jpeg',
+            './assets/perfil4.jpeg',
+            './assets/perfil5.jpeg'
+        ];
+
+        // Array com os nomes dos perfis padrão
+        const profileNames = ['Thaís', 'Thaynara', 'Anthonio', 'Cadastrar', 'Cadastrar'];
+
+        // Índice atual da foto no slider
+        let currentPhotoIndex = 0;
+
+        // Função para obter o parâmetro da URL (qual perfil está sendo editado)
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Função para inicializar a página com os dados do perfil selecionado
+        function initializeProfile() {
+            // Obtém o número do perfil da URL (1-5)
+            const profileId = getQueryParam('perfil');
+            
+            if (profileId) {
+                // Converte para índice (0-4)
+                currentPhotoIndex = parseInt(profileId) - 1;
+                
+                // Define a foto inicial
+                document.getElementById('currentPhoto').src = photos[currentPhotoIndex];
+                
+                // Define o nome inicial
+                document.getElementById('profileName').value = profileNames[currentPhotoIndex];
+                
+                // Atualiza os indicadores (dots)
+                updateDots();
+                
+                // Atualiza contador de caracteres
+                updateCharCounter();
+            }
+        }
+
+        // Função para atualizar o indicador visual dos pontos
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                if (index === currentPhotoIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Função para ir para a foto anterior no slider
+        function prevPhoto() {
+            currentPhotoIndex = (currentPhotoIndex - 1 + photos.length) % photos.length;
+            updateSlider();
+        }
+
+        // Função para ir para a próxima foto no slider
+        function nextPhoto() {
+            currentPhotoIndex = (currentPhotoIndex + 1) % photos.length;
+            updateSlider();
+        }
+
+        // Função para atualizar a exibição do slider
+        function updateSlider() {
+            document.getElementById('currentPhoto').src = photos[currentPhotoIndex];
+            updateDots();
+        }
+
+        // Função para atualizar o contador de caracteres
+        function updateCharCounter() {
+            const profileNameInput = document.getElementById('profileName');
+            document.getElementById('charCount').textContent = profileNameInput.value.length;
+        }
+
+        // Função para salvar as alterações do perfil
+        function saveProfile() {
+            const profileName = document.getElementById('profileName').value.trim();
+            
+            // Valida se o nome foi preenchido
+            if (profileName === '') {
+                alert('Por favor, digite um nome para o perfil');
+                return;
+            }
+
+            // Salva os dados no localStorage (armazenamento do navegador)
+            const profileId = getQueryParam('perfil');
+            localStorage.setItem(`profile_${profileId}_name`, profileName);
+            localStorage.setItem(`profile_${profileId}_photo`, photos[currentPhotoIndex]);
+
+            // Mostra mensagem de sucesso
+            alert('Perfil salvo com sucesso!');
+            
+            // Redireciona para a página de gerenciamento
+            window.location.href = 'gerenciar-perfis.html';
+        }
+
+        // ========== Event Listeners ==========
+
+        // Evento para o botão anterior
+        document.querySelector('.slider-prev').addEventListener('click', prevPhoto);
+
+        // Evento para o botão próximo
+        document.querySelector('.slider-next').addEventListener('click', nextPhoto);
+
+        // Evento para atualizar contador ao digitar o nome
+        document.getElementById('profileName').addEventListener('input', updateCharCounter);
+
+        // Evento para salvar ao clicar no botão
+        document.getElementById('saveButton').addEventListener('click', saveProfile);
+
+        // Eventos para os pontos indicadores
+        document.querySelectorAll('.dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                currentPhotoIndex = parseInt(dot.getAttribute('data-index'));
+                updateSlider();
+            });
+        });
+
+        // Permite navegação com setas do teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevPhoto();
+            if (e.key === 'ArrowRight') nextPhoto();
+        });
+
+        // Inicializa a página quando carrega
+        window.addEventListener('load', initializeProfile);
+    </script>
+</body>
+</html>

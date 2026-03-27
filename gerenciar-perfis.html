@@ -1,0 +1,110 @@
+<!-- Define que o documento é HTML 5 -->
+<!DOCTYPE html>
+<!-- Abre a tag HTML com idioma português brasileiro -->
+<html lang="pt-BR">
+<head>
+    <!-- Define a codificação de caracteres como UTF-8 (suporta acentos) -->
+    <meta charset="UTF-8">
+    <!-- Define que o site é responsivo e se adapta a qualquer tamanho de tela -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Define o título que aparece na aba do navegador -->
+    <title>Gerenciar Perfis - P!nkFl1x</title>
+    <!-- Conecta o arquivo CSS para estilizar a página -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Elemento principal que contém todo o conteúdo da página -->
+    <main class="manage-main">
+        <!-- Cabeçalho da página com navegação -->
+        <header class="manage-header">
+            <!-- Barra de navegação -->
+            <nav>
+                <!-- Título da página de gerenciamento -->
+                <h1>Gerenciar Perfis</h1>
+                <!-- Link para voltar à página de seleção de perfis -->
+                <a href="index.html" class="back-link">⬅ Voltar</a>
+            </nav>
+        </header>
+        
+        <!-- Container principal dos perfis para gerenciamento -->
+        <div class="manage-container">
+            <!-- Seção de perfis para seleção e edição -->
+            <section class="manage-profiles-section">
+                <!-- Título da seção -->
+                <h2>Selecione um perfil para editar</h2>
+                
+                <!-- Lista não ordenada contendo lista ordenada de perfis para seleção -->
+                <ul class="edit-profiles-wrapper">
+                    <!-- Lista ordenada com perfis selecionáveis -->
+                    <ol class="edit-profiles">
+                        <!-- Item 1 - Perfil 1 selecionável -->
+                        <li class="edit-profile">
+                            <!-- Link para editar o perfil -->
+                            <a href="editar-perfil.html?perfil=1" class="profile-select-card">
+                                <!-- Imagem do perfil -->
+                                <img class="edit-profile-image" src="./assets/perfil1.jpg" alt="Imagem do perfil de Thaís">
+                                <!-- Nome do perfil -->
+                                <p class="profile-select-name">Thaís</p>
+                                <!-- Texto indicando para clicar -->
+                                <span class="profile-edit-hint">Clique para editar</span>
+                            </a>
+                        </li>
+                        
+                        <!-- Item 2 - Perfil 2 selecionável -->
+                        <li class="edit-profile">
+                            <!-- Link para editar o perfil -->
+                            <a href="editar-perfil.html?perfil=2" class="profile-select-card">
+                                <!-- Imagem do perfil -->
+                                <img class="edit-profile-image" src="./assets/perfil2.jpg" alt="Imagem do perfil de Thaynara">
+                                <!-- Nome do perfil -->
+                                <p class="profile-select-name">Thaynara</p>
+                                <!-- Texto indicando para clicar -->
+                                <span class="profile-edit-hint">Clique para editar</span>
+                            </a>
+                        </li>
+                        
+                        <!-- Item 3 - Perfil 3 selecionável -->
+                        <li class="edit-profile">
+                            <!-- Link para editar o perfil -->
+                            <a href="editar-perfil.html?perfil=3" class="profile-select-card">
+                                <!-- Imagem do perfil -->
+                                <img class="edit-profile-image" src="./assets/perfil3.jpeg" alt="Imagem do perfil de Anthonio">
+                                <!-- Nome do perfil -->
+                                <p class="profile-select-name">Anthonio</p>
+                                <!-- Texto indicando para clicar -->
+                                <span class="profile-edit-hint">Clique para editar</span>
+                            </a>
+                        </li>
+                        
+                        <!-- Item 4 - Perfil 4 selecionável -->
+                        <li class="edit-profile">
+                            <!-- Link para editar o perfil -->
+                            <a href="editar-perfil.html?perfil=4" class="profile-select-card">
+                                <!-- Imagem do perfil -->
+                                <img class="edit-profile-image" src="./assets/perfil4.jpeg" alt="Imagem do perfil 4">
+                                <!-- Nome do perfil -->
+                                <p class="profile-select-name">Cadastrar</p>
+                                <!-- Texto indicando para clicar -->
+                                <span class="profile-edit-hint">Clique para editar</span>
+                            </a>
+                        </li>
+                        
+                        <!-- Item 5 - Perfil 5 selecionável -->
+                        <li class="edit-profile">
+                            <!-- Link para editar o perfil -->
+                            <a href="editar-perfil.html?perfil=5" class="profile-select-card">
+                                <!-- Imagem do perfil -->
+                                <img class="edit-profile-image" src="./assets/perfil5.jpeg" alt="Imagem do perfil 5">
+                                <!-- Nome do perfil -->
+                                <p class="profile-select-name">Cadastrar</p>
+                                <!-- Texto indicando para clicar -->
+                                <span class="profile-edit-hint">Clique para editar</span>
+                            </a>
+                        </li>
+                    </ol>
+                </ul>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
